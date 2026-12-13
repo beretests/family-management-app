@@ -1,4 +1,4 @@
-# Install and check the mobile app
+# Install and check the web app
 
 Use the HTTPS address your family already uses, after the mobile release has
 been deployed. A preview installation stays tied to its preview address.
@@ -7,17 +7,24 @@ everyday use.
 
 ## Installation
 
-Choose **Install app** from the welcome page or the signed-in menu. On
-supported browsers this opens a one-time installation prompt. Dismissing it
-leaves the website usable. When no prompt is available, use these steps.
+Choose **Install app** on the welcome page or in the signed-in menu. Confirm
+the browser prompt if it appears. If you dismiss it, you can keep using the
+site. If there is no prompt, the app shows one set of steps for your browser
+and device. You can change **Browser and device** to see a different guide.
+Closing the dialog resets your choice.
 
-- **iPhone** — In Safari, open Share (sometimes inside the page menu), choose
-  Add to Home Screen, enable Open as Web App if available, then tap Add.
-  If the option is missing, scroll to Edit Actions in the share sheet.
-- **Android** — In Chrome, open the three-dot menu. Choose Install and create
-  shortcut or Add to Home screen, then Install. Confirm the installation.
-  If Chrome only offers a shortcut, check that you are on the deployed HTTPS
-  site, outside an in-app browser, and look for an existing installation.
+The app uses the browser’s local device information only when showing help.
+Some tablets report a desktop browser, and some browsers disguise their
+identity. If the app cannot identify your device, pick a guide from the list.
+If you opened the page inside another app, use your regular browser instead.
+
+| Device             | Installation help                                                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| iPhone and iPad    | Use the Share menu in Safari, Chrome, Edge, or Firefox. Choose Add to Home Screen. In Safari, enable Open as Web App when offered. |
+| Android            | Chrome, Edge, Firefox, and Samsung Internet have separate instructions. Choose installation when offered.                          |
+| Windows            | Use Chrome or Edge. Recent Firefox versions also offer a web apps button in the address bar.                                       |
+| Mac                | Use Chrome or Edge, or choose File → Add to Dock in Safari on macOS Sonoma 14 or later.                                            |
+| Linux and ChromeOS | In Chrome, look for the install icon in the address bar or use the Cast, save, and share menu.                                     |
 
 If the icon opens an ordinary browser tab, check the steps above and confirm
 you selected the app installation option. The name follows the deployment’s
@@ -41,20 +48,23 @@ On shared devices, use the existing profile controls and sign out when done.
 
 Run `npm run test:e2e -- tests/e2e/mobile-install.spec.ts` with the normal
 local Playwright setup. It checks metadata, the signed-out launch and the
-installation dialog at three phone widths. Browser simulation cannot verify
+installation dialog at three phone widths and one desktop width. Browser simulation cannot verify
 a device’s installation sheet. On an HTTPS test deployment with test accounts,
-check both iPhone Safari and Android Chrome.
+check iPhone Safari, Android Chrome, and a desktop browser.
 
 1. Verify that the manifest, icons and install help are available before login.
    Confirm no family information appears in public app metadata.
-2. Install and open from the icon. Verify the icon is recognizable, the app
+2. When no browser prompt is available, check the detected selection. Choose
+   another browser and verify the steps change. Close and reopen the dialog
+   to confirm automatic selection returns.
+3. Install and open from the icon. Verify the icon is recognizable, the app
    opens without browser controls, and **Install app** is hidden.
-3. Sign in, reopen from the icon and confirm the calendar opens. Check that
+4. Sign in, reopen from the icon and confirm the calendar opens. Check that
    calendar navigation and the menu clear the screen edges in both orientations.
-4. Open Groceries, confirm a test edit appears in a second signed-in session,
+5. Open Groceries, confirm a test edit appears in a second signed-in session,
    and verify existing child/parent access rules. Where the launcher offers
    shortcuts, check Calendar and Groceries.
-5. Sign out, close and reopen. Confirm authentication is required before family
+6. Sign out, close and reopen. Confirm authentication is required before family
    data is displayed. Repeat with the normal provider login if enabled.
 
 No new environment variables, dashboard settings, migrations or paid services
@@ -66,3 +76,10 @@ origin. Preview logins may depend on the project's allowed callback URLs.
 - [Apple’s iPhone installation steps](https://support.apple.com/guide/iphone/iphea86e5236/ios)
 - [Google’s Android installation steps](https://support.google.com/chrome/answer/9658361?hl=en&co=GENIE.Platform%3DAndroid)
 - [Next.js progressive web apps](https://nextjs.org/docs/app/guides/progressive-web-apps)
+- [Apple’s Mac installation steps](https://support.apple.com/en-ca/104996)
+- [Chrome on computers](https://support.google.com/chrome/answer/9658361?hl=en&co=GENIE.Platform%3DDesktop)
+- [Microsoft Edge installation steps](https://support.microsoft.com/en-us/edge/install-manage-or-uninstall-apps-in-microsoft-edge)
+- [Firefox on Windows](https://support.mozilla.org/en-US/kb/web-apps-firefox-windows)
+- [Firefox on Android](https://support.mozilla.org/en-US/kb/use-web-apps-firefox-android)
+- [Firefox on iPhone and iPad](https://support.mozilla.org/en-US/kb/add-website-shortcut-your-home-screen-ios)
+- [Samsung Internet installation instructions](https://developer.samsung.com/automation/progressive-web-app.html)

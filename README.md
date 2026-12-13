@@ -24,23 +24,17 @@ items are retained.
 
 No paid services are required by default.
 
-## Install on a phone
+## Install on a phone, tablet, or computer
 
-Open the deployed HTTPS site on your phone. Choose **Install app** on the
-welcome page or in the signed-in **Menu**. If the browser opens its installer,
-confirm the installation. Otherwise use the browser menu.
+Open the deployed HTTPS site and choose **Install app** on the welcome page
+or in the signed-in menu. Follow the browser’s installation prompt if it appears.
+Otherwise, the app shows the steps for your current browser and device. Change
+**Browser and device** if the selection is incorrect or you want instructions
+for another device.
 
-- **iPhone** — Open in Safari, tap Share, then Add to Home Screen. Turn on
-  Open as Web App if offered and tap Add.
-- **Android** — Open in Chrome, tap the three-dot menu, choose Install and
-  create shortcut or Add to Home screen, then choose Install and confirm.
-
-Launch from the new icon. The app opens the calendar using the same family
-account and data as the website. You may need to sign in again. Use the
-installed app online. Existing in-app reminders still work as before.
-
-See [mobile installation and checks](docs/mobile-install.md) for device
-testing, sign-in behaviour and troubleshooting.
+Open the installed app to reach the family calendar. You’ll need an internet
+connection and may need to sign in again using your existing account.
+See [installation and device checks](docs/mobile-install.md) for details.
 
 ## Tech Stack
 
