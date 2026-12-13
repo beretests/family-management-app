@@ -14,28 +14,67 @@ function installButton() {
 }
 
 describe("mobile app installation", () => {
-  it("explains both phone menus on the landing page and returns focus", () => {
+  it("shows just the current browser’s steps and returns focus", () => {
+    vi.stubGlobal("navigator", {
+      userAgent: "Mozilla/5.0 (X11; Linux x86_64) Chrome/145 Safari/537.36",
+    });
     render(<Home />);
     const button = installButton();
     button.focus();
     fireEvent.click(button);
-    expect(
-      screen.getByRole("dialog", { name: "Add to Home Screen" }),
-    ).toBeVisible();
-    expect(screen.getByText("iPhone · Safari")).toBeVisible();
-    expect(screen.getByText("Open as Web App")).toBeVisible();
-    expect(screen.getByText("Android · Chrome")).toBeVisible();
-    expect(screen.getByText("Install and create shortcut")).toBeVisible();
+    expect(screen.getByRole("dialog", { name: "Install app" })).toBeVisible();
+    const picker = screen.getByRole("combobox", { name: "Browser and device" });
+    expect(picker).toHaveDisplayValue("Chrome on Linux");
+    expect(screen.getByText(/Install page as app/)).toBeVisible();
+    expect(screen.queryByText(/Add to Home Screen/i)).toBeNull();
+
+    fireEvent.change(picker, { target: { value: "iosSafari" } });
+    expect(screen.getByText(/Open as Web App/)).toBeVisible();
+    expect(screen.queryByText(/Install page as app/)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Close install help" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(button).toHaveFocus();
+    fireEvent.click(button);
+    expect(screen.getByRole("combobox")).toHaveDisplayValue("Chrome on Linux");
+  });
+
+  it("offers a manual choice without device information", () => {
+    vi.stubGlobal("navigator", { userAgent: "" });
+    render(<InstallApp />);
+    fireEvent.click(installButton());
+    expect(screen.getByText(/Choose your browser and device/)).toBeVisible();
+    fireEvent.change(screen.getByRole("combobox"), {
+      target: { value: "androidChrome" },
+    });
+    expect(screen.getByText(/Install and create shortcut/)).toBeVisible();
+  });
+
+  it("explains when switching browsers is necessary", () => {
+    vi.stubGlobal("navigator", {
+      userAgent: "Mozilla/5.0 (Macintosh) Firefox/149.0",
+    });
+    render(<InstallApp />);
+    fireEvent.click(installButton());
+    expect(screen.getByText(/Open this page in Safari/)).toBeVisible();
+    expect(screen.getByText(/Add to Dock/)).toBeVisible();
+    fireEvent.change(screen.getByRole("combobox"), {
+      target: { value: "desktopChrome" },
+    });
+    expect(screen.queryByText(/Open this page in Safari/)).toBeNull();
   });
 
   it("keeps the signed-in mobile menu open when closing the dialog", () => {
+    vi.stubGlobal("navigator", {
+      userAgent: "Mozilla/5.0 (Linux; Android 14) Firefox/145.0",
+    });
     render(<AppShell>Calendar</AppShell>);
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     fireEvent.click(installButton());
     const dialog = screen.getByRole("dialog");
+    expect(screen.getByRole("combobox")).toHaveDisplayValue(
+      "Firefox on Android",
+    );
+    expect(screen.getByText(/Add automatically/)).toBeVisible();
     fireEvent.keyDown(dialog, { key: "Escape" });
     fireEvent(dialog, new Event("cancel", { cancelable: true }));
     expect(screen.queryByRole("dialog")).toBeNull();

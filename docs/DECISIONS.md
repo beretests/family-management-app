@@ -77,3 +77,14 @@
 - Defer a supported native install prompt until a tap. Provide Safari and Chrome
   menu instructions when the event is missing, used or expired. Keep zoom
   available and leave offline data and notifications out of this phase.
+
+## Phase 39 — Device-specific install instructions
+
+- Keep the native prompt first. Determine which instructions to show only
+  when the user needs the help dialog. Browser identification is approximate
+  and never determines permissions or whether installation is available.
+- Use locally available browser and platform hints and touch capability for
+  desktop-mode iPads. No extra permission requests, tracking, storage or
+  network lookups. Users can change the suggested guide until the dialog closes.
+- Suggest a browser on the same device when an embedded or unsupported browser
+  is detected. Let users select a guide if the platform is unknown.
