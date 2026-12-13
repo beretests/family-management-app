@@ -17,6 +17,7 @@ import {
   UserPlus,
   UsersRound,
 } from "lucide-react";
+import { InstallApp } from "@/components/layout/install-app";
 import { isFullAppEnabled } from "@/lib/feature-flags";
 
 const steps = [
@@ -179,7 +180,7 @@ export default function Home() {
                 ? "Family Chore Hub helps parents plan around real life while kids get a clear, colorful view of what to do next."
                 : "See the whole week together and keep one shared list of groceries that are running low."}
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[var(--accent)] px-5 text-sm font-bold text-white shadow-sm transition hover:bg-[var(--accent-strong)] focus:outline-none focus:ring-4 focus:ring-[var(--focus)]"
                 href="/sign-up"
@@ -195,6 +196,7 @@ export default function Home() {
                 <LogIn aria-hidden="true" className="size-5" />
                 Sign in
               </Link>
+              <InstallApp />
             </div>
             <div className="mt-6 flex flex-wrap gap-2 text-sm font-semibold text-[var(--muted)]">
               <span className="rounded-md bg-white px-3 py-2 shadow-sm">

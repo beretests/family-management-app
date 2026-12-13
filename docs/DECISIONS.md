@@ -61,3 +61,19 @@
 - Reviewed installed Next.js 16.3.3 server/client and mutation guides and current
   [Next.js mutation docs](https://nextjs.org/docs/app/getting-started/mutating-data)
   and [Supabase index docs](https://supabase.com/docs/guides/database/postgres/indexes).
+
+## Phase 38 — Home-screen installation
+
+- Keep a single Next.js client and the existing Supabase session model. The
+  installable web app uses the same deployment, protected routes and feature
+  flags. No store packages or new paid services are required.
+- Keep the manifest ID and scope at the origin root and start at `/schedule`.
+  Both rollout modes support calendar and groceries. Use only public names and
+  static icons so no private names, event details or profile identifiers appear
+  in launcher metadata.
+- Exclude only the manifest from additional proxy processing. Image extensions
+  already bypass it. The schedule, grocery lists and login routes retain the
+  existing session handling.
+- Defer a supported native install prompt until a tap. Provide Safari and Chrome
+  menu instructions when the event is missing, used or expired. Keep zoom
+  available and leave offline data and notifications out of this phase.

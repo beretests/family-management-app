@@ -22,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { ExitKidModeForm } from "@/components/child-session/kid-mode-forms";
+import { InstallApp } from "@/components/layout/install-app";
 import { LinkPendingIndicator } from "@/components/layout/link-pending-indicator";
 import { signOut } from "@/features/auth/actions";
 
@@ -77,7 +78,7 @@ export function AppHeader({
     }
 
     function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && !document.querySelector("dialog[open]")) {
         setIsMenuOpen(false);
         menuButtonRef.current?.focus();
       }
@@ -137,6 +138,7 @@ export function AppHeader({
           id={menuId}
         >
           <div className="order-2 grid gap-2 sm:col-start-2 sm:row-start-1 sm:flex sm:shrink-0 sm:flex-wrap sm:justify-end">
+            <InstallApp />
             {isKidMode ? <ExitKidModeForm /> : null}
             <form action={signOut}>
               <button

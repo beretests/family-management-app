@@ -13,8 +13,8 @@ This repository is built iteratively with the workflow in `AGENTS.md`:
 
 ## Current Status
 
-The implementation is complete through Phase 23, with the approved Phase 24
-grocery-list work ready for review. It includes Supabase Auth, family and child
+The app supports home-screen installation on Android and iPhone.
+It includes Supabase Auth, family and child
 profiles, responsive schedule views, a reusable shared grocery-item catalog,
 multiple open household shopping lists, house-based chore templates, fair
 assignments, kid task submissions with private evidence, parent reviews and
@@ -23,6 +23,24 @@ or archived grocery lists are deleted after 90 days; open lists and catalog
 items are retained.
 
 No paid services are required by default.
+
+## Install on a phone
+
+Open the deployed HTTPS site on your phone. Choose **Install app** on the
+welcome page or in the signed-in **Menu**. If the browser opens its installer,
+confirm the installation. Otherwise use the browser menu.
+
+- **iPhone** — Open in Safari, tap Share, then Add to Home Screen. Turn on
+  Open as Web App if offered and tap Add.
+- **Android** — Open in Chrome, tap the three-dot menu, choose Install and
+  create shortcut or Add to Home screen, then choose Install and confirm.
+
+Launch from the new icon. The app opens the calendar using the same family
+account and data as the website. You may need to sign in again. Use the
+installed app online. Existing in-app reminders still work as before.
+
+See [mobile installation and checks](docs/mobile-install.md) for device
+testing, sign-in behaviour and troubleshooting.
 
 ## Tech Stack
 
